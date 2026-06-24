@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europa no Século XIX — Ideologias, Revoluções e Unificações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EC; --cream-2:#F4ECDD; --paper:#FFFDF8;
+  --ink:#2A2420; --ink-soft:#5C5249; --ink-faint:#8A7E72;
+  --line:#E5D9C5; --line-soft:#EFE6D6;
+  --red:#9B2D20; --red-deep:#7C2118; --red-tint:#F7E7E2;
+  --blue:#243B5A; --blue-tint:#E6EBF1;
+  --gold:#B5852A; --gold-tint:#F6ECD6;
+  --green:#3F6B4A; --green-tint:#E5EEE5;
+  --plum:#6B3A5B; --plum-tint:#F1E6EE;
+  --shadow:0 1px 2px rgba(42,36,32,.04),0 8px 28px rgba(42,36,32,.07);
+  --shadow-sm:0 1px 3px rgba(42,36,32,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:'Hanken Grotesk',system-ui,sans-serif; font-size:18px; line-height:1.72;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+/* ---------- Progress bar ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:200;
+  background:linear-gradient(90deg,var(--red),var(--gold));transition:width .08s linear}
+/* ---------- Layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.shell{display:grid;grid-template-columns:262px 1fr;gap:48px;align-items:start;
+  max-width:1180px;margin:0 auto;padding:0 28px}
+@media(max-width:980px){.shell{grid-template-columns:1fr;gap:0}}
+/* ---------- Hero ---------- */
+header.hero{
+  background:
+    radial-gradient(120% 140% at 85% -10%,rgba(181,133,42,.16),transparent 55%),
+    radial-gradient(110% 120% at 0% 0%,rgba(155,45,32,.14),transparent 50%),
+    linear-gradient(160deg,#2A2420,#3a2c25 60%,#4a2a24);
+  color:#F6EEDF;padding:74px 0 64px;position:relative;overflow:hidden;
+  border-bottom:1px solid rgba(0,0,0,.2)}
+header.hero .wrap{position:relative;z-index:2}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold);font-weight:500}
+header.hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.1rem,5.2vw,3.7rem);
+  line-height:1.05;margin:.5rem 0 .2rem;letter-spacing:-.01em}
+header.hero .sub{font-size:1.12rem;max-width:60ch;color:#E9DEC9;font-weight:300;margin-top:.7rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.hero-tags span{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.05em;
+  background:rgba(246,238,223,.09);border:1px solid rgba(246,238,223,.22);
+  padding:6px 13px;border-radius:100px;color:#F0E6D2}
+.hero-meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:26px;font-size:.86rem;color:#CDBFA8;
+  font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+.hero-watermark{position:absolute;right:-30px;bottom:-70px;font-family:'Fraunces',serif;
+  font-weight:900;font-size:18rem;line-height:1;color:rgba(246,238,223,.04);z-index:1;user-select:none}
+/* ---------- Sidebar nav ---------- */
+nav.toc{position:sticky;top:24px;font-size:.92rem;padding:8px 0;max-height:calc(100vh - 48px);
+  overflow-y:auto;scrollbar-width:thin}
+nav.toc::-webkit-scrollbar{width:6px}
+nav.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+nav.toc .toc-title{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-faint);margin:18px 0 10px;padding-left:14px}
+nav.toc a{display:block;color:var(--ink-soft);text-decoration:none;padding:6px 14px;
+  border-left:2px solid transparent;border-radius:0 8px 8px 0;line-height:1.4;transition:.15s}
+nav.toc a:hover{color:var(--ink);background:var(--cream-2)}
+nav.toc a.module{font-weight:600;color:var(--ink);margin-top:6px;font-size:.95rem}
+nav.toc a.sub{font-size:.84rem;padding-left:26px;color:var(--ink-faint)}
+nav.toc a.active{color:var(--red);border-left-color:var(--red);background:var(--red-tint);font-weight:600}
+@media(max-width:980px){nav.toc{display:none}}
+/* ---------- Mobile nav ---------- */
+.mobnav{display:none}
+@media(max-width:980px){
+  .mobnav{display:block;position:sticky;top:0;z-index:90;background:rgba(251,246,236,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+  .mobnav select{width:100%;font-family:'Hanken Grotesk';font-size:.95rem;padding:11px 14px;
+    border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:500}
+}
+/* ---------- Main content ---------- */
+main{padding:54px 0 90px;min-width:0}
+.module{margin-bottom:30px}
+.module-head{display:flex;align-items:baseline;gap:16px;margin:64px 0 8px;padding-top:14px}
+.module-num{font-family:'Fraunces',serif;font-weight:900;font-size:2.5rem;color:var(--line);
+  line-height:1;flex-shrink:0}
+.module-head h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(1.7rem,3.6vw,2.4rem);
+  margin:0;line-height:1.12;letter-spacing:-.01em}
+.module-intro{color:var(--ink-soft);font-size:1.05rem;margin:6px 0 34px;max-width:68ch;font-weight:300}
+h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.42rem;margin:46px 0 4px;
+  scroll-margin-top:28px;line-height:1.2}
+h3 .h3-tag{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px;font-weight:500}
+h4{font-family:'Hanken Grotesk';font-weight:700;font-size:1.08rem;margin:30px 0 6px;color:var(--ink)}
+p{margin:.7rem 0}
+strong{font-weight:700;color:var(--ink)}
+em{font-style:italic}
+a.inline{color:var(--red);text-decoration:underline;text-decoration-color:var(--line)}
+ul,ol{margin:.6rem 0;padding-left:1.3rem}
+li{margin:.34rem 0}
+li::marker{color:var(--red)}
+.section-rule{height:1px;background:var(--line-soft);border:0;margin:8px 0 0}
+/* ---------- Callout boxes ---------- */
+.box{border-radius:var(--radius);padding:20px 22px 18px;margin:24px 0;position:relative;
+  box-shadow:var(--shadow-sm);border:1px solid var(--line);background:var(--paper)}
+.box .box-label{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.13em;
+  text-transform:uppercase;font-weight:700;display:inline-flex;align-items:center;gap:8px;margin-bottom:8px}
+.box .box-label .ic{font-size:.95rem}
+.box p:first-of-type{margin-top:2px}
+.box p:last-child{margin-bottom:0}
+.box.conceito{background:var(--blue-tint);border-color:#cfd9e6}
+.box.conceito .box-label{color:var(--blue)}
+.box.pegadinha{background:var(--red-tint);border-color:#ecd2cb}
+.box.pegadinha .box-label{color:var(--red-deep)}
+.box.prova{background:var(--gold-tint);border-color:#e6d4ad}
+.box.prova .box-label{color:#8a6315}
+.box.complemento{background:var(--green-tint);border-color:#cfe0cf}
+.box.complemento .box-label{color:var(--green)}
+.box.fonte{background:var(--plum-tint);border-color:#e1ccdb}
+.box.fonte .box-label{color:var(--plum)}
+.box.fonte .quote{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;
+  line-height:1.6;color:var(--ink);border-left:3px solid var(--plum);padding-left:16px;margin:6px 0 8px}
+.box.fonte .cred{font-size:.82rem;color:var(--ink-faint);font-family:'JetBrains Mono',monospace}
+/* ---------- Scheme / flow ---------- */
+.scheme{background:#2A2420;color:#F2E9D8;border-radius:var(--radius);padding:24px 24px 22px;
+  margin:26px 0;font-family:'JetBrains Mono',monospace;font-size:.86rem;line-height:1.85;
+  overflow-x:auto;box-shadow:var(--shadow)}
+.scheme .s-title{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:700}
+.scheme .arrow{color:var(--gold)}
+.scheme .hi{color:#F4C77B}
+.scheme .red{color:#E89488}
+.scheme .dim{color:#A99B85}
+/* ---------- Timeline ---------- */
+.timeline{margin:26px 0;border-left:2px solid var(--line);padding-left:0}
+.tl-item{position:relative;padding:0 0 22px 28px;margin-left:8px}
+.tl-item::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;
+  border-radius:50%;background:var(--red);border:2.5px solid var(--cream)}
+.tl-item .yr{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--red);font-size:.92rem}
+.tl-item .ev{display:block;margin-top:1px}
+/* ---------- Comparison table ---------- */
+.tbl-wrap{overflow-x:auto;margin:24px 0;border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--paper)}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+thead th{background:var(--cream-2);font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--cream)}
+td strong{color:var(--red-deep)}
+table .vs-col{font-weight:700;color:var(--ink);width:24%}
+/* ---------- Cards grid ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 19px;box-shadow:var(--shadow-sm)}
+.card .c-head{font-family:'Fraunces',serif;font-weight:600;font-size:1.12rem;margin-bottom:3px}
+.card .c-sub{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:9px}
+.card p{font-size:.9rem;margin:.35rem 0;color:var(--ink-soft)}
+.card.accent-red{border-top:3px solid var(--red)}
+.card.accent-blue{border-top:3px solid var(--blue)}
+.card.accent-gold{border-top:3px solid var(--gold)}
+.card.accent-green{border-top:3px solid var(--green)}
+.card.accent-plum{border-top:3px solid var(--plum)}
+/* ---------- Video buttons ---------- */
+.videos{margin:26px 0}
+.vid-btn{display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:15px 18px;margin:11px 0;text-decoration:none;color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:.16s}
+.vid-btn:hover{border-color:var(--red);box-shadow:var(--shadow);transform:translateY(-1px)}
+.vid-btn .play{width:46px;height:46px;flex-shrink:0;border-radius:11px;
+  background:linear-gradient(150deg,var(--red),var(--red-deep));display:flex;align-items:center;
+  justify-content:center;color:#fff;font-size:1.1rem}
+.vid-btn .vmeta .vt{font-weight:700;font-size:.98rem;line-height:1.25}
+.vid-btn .vmeta .vc{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-faint);margin-top:3px}
+.vid-btn .go{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  color:var(--red);font-weight:700;white-space:nowrap}
+/* ---------- Exercise ---------- */
+.exercise{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin:24px 0;box-shadow:var(--shadow-sm)}
+.exercise .ex-tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:10px}
+.exercise .ex-stem{font-size:.96rem}
+.exercise .ex-quote{font-family:'Fraunces',serif;font-style:italic;font-size:.98rem;line-height:1.6;
+  border-left:3px solid var(--line);padding-left:15px;color:var(--ink-soft);margin:10px 0}
+.exercise ol.alts{list-style:lower-alpha;font-size:.93rem;margin-top:10px}
+details.gabarito{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+details.gabarito summary{cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.78rem;
+  font-weight:700;color:var(--green);letter-spacing:.04em;list-style:none;display:flex;align-items:center;gap:8px}
+details.gabarito summary::-webkit-details-marker{display:none}
+details.gabarito summary::before{content:'▸';transition:.2s;color:var(--green)}
+details.gabarito[open] summary::before{transform:rotate(90deg)}
+details.gabarito .ans{margin-top:12px;font-size:.93rem;background:var(--green-tint);
+  border-radius:11px;padding:15px 17px}
+details.gabarito .ans .correct{font-weight:700;color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.84rem}
+/* ---------- Key term ---------- */
+.kt{font-weight:700;color:var(--red-deep);border-bottom:1.5px dotted var(--red);cursor:help}
+/* ---------- Revision ---------- */
+.revision{background:linear-gradient(160deg,#2A2420,#3a2c25);color:#F2E9D8;border-radius:20px;
+  padding:34px 32px;margin:40px 0 10px;box-shadow:var(--shadow)}
+.revision h3{color:#F6EEDF;margin-top:0}
+.revision h3 .h3-tag{color:var(--gold)}
+.revision ul{padding-left:0;list-style:none}
+.revision li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid rgba(246,238,223,.1);
+  font-size:.96rem;color:#E7DCC8}
+.revision li:last-child{border-bottom:0}
+.revision li::before{content:'✓';position:absolute;left:0;top:9px;color:var(--gold);font-weight:700}
+.revision li strong{color:#F6EEDF}
+/* ---------- Back to top ---------- */
+#totop{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;
+  background:var(--ink);color:var(--cream);border:none;cursor:pointer;font-size:1.2rem;z-index:120;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;display:flex;
+  align-items:center;justify-content:center}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{background:var(--red)}
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--ink-faint);
+  font-size:.84rem;font-family:'JetBrains Mono',monospace;text-align:center}
+/* ---------- Print ---------- */
+@media print{
+  #progress,#totop,nav.toc,.mobnav,.vid-btn .go{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .shell{display:block;padding:0}
+  .scheme,.revision{background:#fff!important;color:#000!important;border:1px solid #999}
+  .scheme .arrow,.scheme .hi,.scheme .gold,.revision li::before{color:#000!important}
+  .revision li{color:#222;border-color:#ccc}
+  .box,.card,.exercise,.vid-btn{box-shadow:none;break-inside:avoid}
+  header.hero{background:#2A2420!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.gabarito{open:open} details.gabarito[open] .ans{display:block}
+  h3,h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">História · 2º ano EM · Contexto Europeu</div>
+    <h1>Europa no Século XIX</h1>
+    <p class="sub">Ideologias, revoluções liberais e as unificações nacionais — da queda de Napoleão à formação da Alemanha e à Comuna de Paris. Uma aula completa, do zero ao avançado.</p>
+    <div class="hero-tags">
+      <span>Liberalismo & Socialismo</span>
+      <span>Primavera dos Povos</span>
+      <span>1830 · 1848 · 1871</span>
+      <span>Unificações</span>
+      <span>Napoleão III</span>
+      <span>Bismarck</span>
+    </div>
+    <div class="hero-meta">
+      <div>3 MÓDULOS</div>
+      <div>5 EXERCÍCIOS RESOLVIDOS</div>
+      <div>4 VIDEOAULAS VERIFICADAS</div>
+    </div>
+  </div>
+  <div class="hero-watermark">XIX</div>
+</header>
+
+<div class="mobnav">
+  <div class="wrap">
+    <select onchange="if(this.value)location.hash=this.value">
+      <option value="">— Navegar para —</option>
+      <option value="#m1">Módulo 1 · Ideologias e Lutas Trabalhistas</option>
+      <option value="#m2">Módulo 2 · A França no Século XIX</option>
+      <option value="#m3">Módulo 3 · Unificações & Comuna de Paris</option>
+      <option value="#revisao">Revisão Final</option>
+    </select>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- ===================== SIDEBAR ===================== -->
+  <nav class="toc" id="toc">
+    <div class="toc-title">Sumário</div>
+    <a href="#m1" class="module">1 · Ideologias do séc. XIX</a>
+    <a href="#liberalismo" class="sub">Liberalismo econômico</a>
+    <a href="#pessimistas" class="sub">Os economistas "pessimistas"</a>
+    <a href="#utopico" class="sub">Socialismo utópico</a>
+    <a href="#marxismo" class="sub">Socialismo científico</a>
+    <a href="#anarquismo" class="sub">Anarquismo</a>
+    <a href="#catolicismo" class="sub">Catolicismo social</a>
+    <a href="#lutas" class="sub">Lutas trabalhistas</a>
+    <a href="#internacionais" class="sub">Internacionais Socialistas</a>
+    <a href="#ex-unicamp" class="sub">Exercício · Unicamp</a>
+
+    <a href="#m2" class="module">2 · A França no séc. XIX</a>
+    <a href="#restauracao" class="sub">Restauração Bourbon</a>
+    <a href="#rev1830" class="sub">Revolução de 1830</a>
+    <a href="#rev1848" class="sub">Primavera dos Povos (1848)</a>
+    <a href="#junho" class="sub">As Jornadas de Junho</a>
+    <a href="#imperio" class="sub">2ª República → 2º Império</a>
+    <a href="#ex-franca" class="sub">Exercícios · PUC-RJ & FGV</a>
+
+    <a href="#m3" class="module">3 · Unificações & Comuna</a>
+    <a href="#italia" class="sub">Unificação Italiana</a>
+    <a href="#alemanha-base" class="sub">Bases da unificação alemã</a>
+    <a href="#bismarck" class="sub">Bismarck e as guerras</a>
+    <a href="#franco-prussiana" class="sub">Guerra Franco-Prussiana</a>
+    <a href="#comuna" class="sub">A Comuna de Paris (1871)</a>
+    <a href="#tensoes" class="sub">Novas tensões geopolíticas</a>
+    <a href="#ex-unif" class="sub">Exercício · Nacionalismos</a>
+
+    <a href="#revisao" class="module">Revisão Final</a>
+  </nav>
+
+  <!-- ===================== MAIN ===================== -->
+  <main>
+
+  <!-- ========================================================= -->
+  <!-- MÓDULO 1 -->
+  <!-- ========================================================= -->
+  <section class="module" id="m1">
+    <div class="module-head">
+      <div class="module-num">01</div>
+      <h2>Ideologias e Lutas Trabalhistas do Século XIX</h2>
+    </div>
+    <p class="module-intro">A Revolução Industrial criou uma nova sociedade — e, com ela, novos problemas: cidades inchadas, jornadas brutais, miséria operária. As <strong>ideologias do século XIX</strong> são as respostas intelectuais e políticas a esse mundo. Entender essas correntes é o alicerce para compreender 1830, 1848, as unificações e a Comuna. Comece por aqui.</p>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> Ponto de partida</div>
+      <p>O século XIX é o palco de um grande embate: de um lado, a <strong>burguesia</strong> industrial e financeira, que defende a liberdade econômica e a propriedade; de outro, o <strong>proletariado</strong>, classe nova e numerosa que sofre as duras condições da industrialização. Cada ideologia toma partido — ou tenta mediar — nesse conflito entre <span class="kt" title="Donos dos meios de produção: fábricas, capital">capital</span> e <span class="kt" title="Trabalhadores assalariados das indústrias">trabalho</span>.</p>
+    </div>
+
+    <h3 id="liberalismo"><span class="h3-tag">Defesa do capital</span>Liberalismo Econômico</h3>
+    <p>O <strong>liberalismo econômico</strong> é a doutrina da burguesia industrial. Seu pai é <strong>Adam Smith</strong>, autor de <em>“A Riqueza das Nações”</em> (1776). A ideia central: a economia funciona melhor quando o Estado <strong>não interfere</strong>. O mercado se autorregula por uma “mão invisível” — a livre concorrência e a busca do interesse individual produziriam, no conjunto, a prosperidade geral.</p>
+    <ul>
+      <li><strong>Não-intervenção do Estado</strong> na economia (<em>laissez-faire</em>);</li>
+      <li><strong>Livre concorrência</strong> e livre comércio;</li>
+      <li>O Estado não deve regular a relação entre patrão e empregado — nem fixar salários, nem limitar a jornada.</li>
+    </ul>
+
+    <div class="box complemento">
+      <div class="box-label"><span class="ic">＋</span> Complemento para melhor compreensão</div>
+      <p>Os slides citam Adam Smith como o nome central do liberalismo econômico. Vale lembrar a raiz <strong>política</strong> dessa ideologia: ela vem do Iluminismo e de <strong>John Locke</strong>, que fundou a defesa da <strong>propriedade privada como direito natural</strong>, ao lado da vida e da liberdade. Assim, "liberalismo" tem duas faces que os vestibulares adoram cobrar juntas: a <strong>econômica</strong> (Smith, livre mercado) e a <strong>política</strong> (Locke, Montesquieu — separação de poderes, governo representativo, liberdades individuais).</p>
+    </div>
+
+    <h3 id="pessimistas"><span class="h3-tag">Os economistas clássicos</span>Malthus, Ricardo e Nassau Senior</h3>
+    <p>Dentro do campo liberal surgem teóricos que, na prática, <strong>justificavam a miséria operária como algo natural ou inevitável</strong>. São os economistas que os marxistas chamariam de "pessimistas". Os slides destacam três:</p>
+
+    <div class="cards">
+      <div class="card accent-blue">
+        <div class="c-head">Thomas Malthus</div>
+        <div class="c-sub">Teoria populacional</div>
+        <p>Explica a miséria pelo <strong>descompasso</strong> entre o crescimento da <strong>população</strong> (em Progressão Geométrica, <strong>P.G.</strong>) e o da <strong>produção de alimentos</strong> (em Progressão Aritmética, <strong>P.A.</strong>).</p>
+        <p>Conclusão: a pobreza seria culpa do excesso de gente, não da estrutura econômica.</p>
+      </div>
+      <div class="card accent-blue">
+        <div class="c-head">David Ricardo</div>
+        <div class="c-sub">Lei férrea dos salários</div>
+        <p>Os salários tenderiam sempre ao <strong>mínimo de subsistência</strong>. Se subissem, mais operários nasceriam, a oferta de mão de obra cresceria e o salário voltaria a cair.</p>
+        <p>Logo, aumentar salários seria "inútil" — uma lei "férrea" (de ferro), inevitável.</p>
+      </div>
+      <div class="card accent-blue">
+        <div class="c-head">Nassau Senior</div>
+        <div class="c-sub">A "última hora"</div>
+        <p>Argumentava <strong>por que não se podia reduzir a jornada</strong>: todo o lucro do fabricante viria justamente da última hora trabalhada.</p>
+        <p>Defesa teórica da jornada longa — contra qualquer regulação do trabalho.</p>
+      </div>
+    </div>
+
+    <div class="box pegadinha">
+      <div class="box-label"><span class="ic">⚠</span> Pegadinha frequente</div>
+      <p>Não confunda: <strong>Malthus, Ricardo e Senior são liberais</strong> (defendem o sistema), não socialistas. Eles "explicam" a miséria de um jeito que <strong>isenta o capitalismo</strong> — por isso Marx os critica duramente. Cuidado também com a sigla: na teoria de Malthus, <strong>população cresce em P.G.</strong> (mais rápido) e <strong>alimentos em P.A.</strong> (mais devagar). Inverter isso é erro clássico.</p>
+    </div>
+
+    <h3 id="utopico"><span class="h3-tag">Crítica ao capital · 1</span>Socialismo Utópico (ou Romântico)</h3>
+    <p>O <strong>socialismo</strong> nasce como crítica à exploração operária e à desigualdade. Sua primeira geração é o chamado <strong>socialismo utópico</strong> (ou "romântico"): pensadores que <strong>imaginavam sociedades ideais e justas</strong>, baseadas na cooperação, na harmonia entre classes e em reformas pacíficas — sem uma teoria científica da revolução. Os slides citam:</p>
+    <ul>
+      <li><strong>Saint-Simon</strong> — defendia uma sociedade dirigida por industriais e cientistas, voltada à produção e ao bem coletivo;</li>
+      <li><strong>Charles Fourier</strong> — propunha comunidades cooperativas autossuficientes (os "falanstérios");</li>
+      <li><strong>Louis Blanc</strong> — defensor das <em>oficinas sociais/nacionais</em> e do "direito ao trabalho" garantido pelo Estado (será central em 1848 — guarde esse nome!).</li>
+    </ul>
+
+    <div class="box pegadinha">
+      <div class="box-label"><span class="ic">⚠</span> Por que "utópico"?</div>
+      <p>O termo <strong>"utópico" não foi escolhido pelos próprios autores</strong> — foi a forma como <strong>Marx e Engels os classificaram</strong>, de modo um tanto pejorativo, por considerarem suas propostas idealistas e sem base material/científica. Marx via essas ideias como bem-intencionadas, porém ingênuas quanto ao <strong>como</strong> mudar a sociedade.</p>
+    </div>
+
+    <h3 id="marxismo"><span class="h3-tag">Crítica ao capital · 2</span>Socialismo Científico (Marxismo)</h3>
+    <p>É a corrente mais cobrada de todas. <strong>Karl Marx</strong> e <strong>Friedrich Engels</strong> — autores de <em>“O Manifesto Comunista”</em> (1848) e de <em>“O Capital”</em> — propõem não um sonho, mas uma <strong>análise científica</strong> do capitalismo e das leis que regem a história. Vamos aos conceitos-chave que os slides listam, explicados um a um:</p>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> Materialismo histórico e dialético</div>
+      <p><strong>Materialismo histórico:</strong> a história é movida pela <strong>economia</strong> (a forma como os homens produzem sua vida material). Quem controla os meios de produção controla a sociedade. <br><strong>Dialético:</strong> a história avança por <strong>contradições e conflitos</strong> (tese × antítese → síntese). O motor desse conflito é a <strong>luta de classes</strong>.</p>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> Mais-valia</div>
+      <p>O coração da crítica de Marx ao capitalismo. O operário produz um <strong>valor maior</strong> do que recebe em salário. Essa diferença — o valor não pago — é apropriada pelo patrão como lucro. A <strong>mais-valia</strong> é, portanto, a medida da <strong>exploração</strong>: a riqueza do capitalista vem do trabalho não remunerado do trabalhador.</p>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> Ideologia e alienação</div>
+      <p><strong>Ideologia:</strong> conjunto de ideias da classe dominante que se apresenta como "verdade universal", mascarando a exploração e fazendo a ordem injusta parecer natural. <br><strong>Alienação:</strong> o operário, separado do produto e do sentido do seu trabalho, perde a consciência de sua própria condição — não percebe que é explorado.</p>
+    </div>
+
+    <div class="scheme">
+      <div class="s-title">Esquema · O caminho marxista da revolução</div>
+CAPITALISMO <span class="dim">(burguesia explora o proletariado via mais-valia)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> proletariado toma <span class="hi">consciência de classe</span><br>
+<span class="hi">REVOLUÇÃO PROLETÁRIA</span> <span class="dim">(luta de classes levada ao limite)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span><br>
+<span class="hi">DITADURA DO PROLETARIADO</span> <span class="dim">(Estado controlado pelos trabalhadores)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> etapa de transição<br>
+<span class="red">SOCIALISMO</span> <span class="dim">→ etapa anterior ao...</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> Estado se dissolve, fim das classes<br>
+<span class="hi">COMUNISMO</span> <span class="dim">(sociedade sem classes e sem Estado)</span>
+    </div>
+
+    <div class="box pegadinha">
+      <div class="box-label"><span class="ic">⚠</span> Atenção à ordem das etapas</div>
+      <p>Pela ótica marxista, <strong>o socialismo é a etapa ANTERIOR ao comunismo</strong>, não o contrário. A sequência é: Revolução → Ditadura do Proletariado → Socialismo → Comunismo. Trocar a ordem de "socialismo" e "comunismo" é um dos erros mais cobrados em prova. E lembre: a "ditadura do proletariado" não é uma tirania pessoal — é o <strong>domínio político da classe trabalhadora</strong> durante a transição.</p>
+    </div>
+
+    <h3 id="anarquismo"><span class="h3-tag">Crítica ao capital · 3</span>Anarquismo (Comunismo Libertário)</h3>
+    <p>O <strong>anarquismo</strong> compartilha com o marxismo a crítica ao capitalismo, mas vai além em um ponto crucial: rejeita <strong>também o Estado</strong>. Os slides citam <strong>Proudhon</strong> e <strong>Bakunin</strong>. Para os anarquistas, a revolução operária deveria ser feita <strong>contra o capitalismo E contra o Estado</strong> — qualquer forma de autoridade ou governo deveria ser suprimida.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Questão</th><th>Marxismo</th><th>Anarquismo</th></tr></thead>
+        <tbody>
+          <tr><td class="vs-col">Inimigo principal</td><td>O capitalismo</td><td>O capitalismo <strong>e o Estado</strong></td></tr>
+          <tr><td class="vs-col">E o Estado?</td><td>Tomá-lo (ditadura do proletariado) como ferramenta de transição</td><td>Destruí-lo imediatamente; nenhuma autoridade é legítima</td></tr>
+          <tr><td class="vs-col">Caminho</td><td>Revolução organizada → Estado operário → comunismo</td><td>Revolução direta, autogestão, sem partido dirigente</td></tr>
+          <tr><td class="vs-col">Nomes</td><td>Marx, Engels</td><td>Proudhon, Bakunin</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box prova">
+      <div class="box-label"><span class="ic">★</span> O que mais cai em prova</div>
+      <p>A <strong>diferença Marx × Bakunin sobre o Estado</strong> é talvez o ponto mais cobrado deste módulo. Frase-chave para memorizar: <em>o marxista quer tomar o Estado; o anarquista quer destruí-lo.</em> Esse desacordo, aliás, foi o que <strong>rachou a 1ª Internacional</strong> (veja adiante).</p>
+    </div>
+
+    <h3 id="catolicismo"><span class="h3-tag">A resposta da Igreja</span>Catolicismo Social</h3>
+    <p>Diante do avanço do socialismo e da miséria operária, a <strong>Igreja Católica</strong> também se posiciona. O marco é a encíclica <strong>“Rerum Novarum”</strong>, do Papa Leão XIII, em <strong>1891</strong>. Ela critica os abusos do capitalismo <strong>e</strong> condena o socialismo, defendendo um "meio-termo": melhores condições para o trabalhador, salário justo e direito de associação, mas <strong>preservando a propriedade privada</strong>.</p>
+
+    <div class="box complemento">
+      <div class="box-label"><span class="ic">＋</span> Complemento — Teologia da Libertação (obs. do slide)</div>
+      <p>Os slides fazem uma projeção para o futuro: nos <strong>anos 1970</strong>, surge na <strong>América Latina</strong> a <strong>Teologia da Libertação</strong>, em que parte do clero tenta <strong>aproximar o marxismo do cristianismo</strong> (opção pelos pobres). Esse movimento foi <strong>combatido e neutralizado pelo Papa João Paulo II</strong> no fim dos anos 1980. É um gancho que conecta o século XIX à história contemporânea da Igreja.</p>
+    </div>
+
+    <h3 id="lutas"><span class="h3-tag">Da teoria à ação</span>As Lutas Trabalhistas</h3>
+    <p>Enquanto os pensadores escreviam, os operários <strong>agiam</strong>. A organização do movimento operário passou por fases — observe a evolução, do mais espontâneo/destrutivo ao mais organizado/político:</p>
+
+    <div class="timeline">
+      <div class="tl-item"><span class="yr">Início do séc. XIX · Ludismo</span><span class="ev">Operários <strong>destroem as máquinas</strong>, vistas como responsáveis pelo desemprego e pela miséria. Reação espontânea e instintiva. O nome vem de Ned Ludd.</span></div>
+      <div class="tl-item"><span class="yr">1838 · Cartismo</span><span class="ev">Movimento inglês com uma <strong>"Carta do Povo"</strong> de reivindicações políticas. Já não quebra máquinas: <strong>luta por direitos</strong>. Pedia voto universal, voto secreto por cédula, eleições anuais, pagamento aos parlamentares e fim da exigência de posses para concorrer ao Parlamento.</span></div>
+      <div class="tl-item"><span class="yr">Sindicalismo · Trade Unions</span><span class="ev">A organização <strong>permanente</strong> dos trabalhadores em sindicatos. Negociação coletiva, greves organizadas — o estágio mais maduro da luta operária.</span></div>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> A lógica das concessões</div>
+      <p>Os slides trazem uma chave de leitura importante: parte das elites passa a <strong>defender concessões ao movimento operário</strong> (alguns direitos trabalhistas) — não por bondade, mas <strong>como forma de conter o crescimento dos grupos de esquerda</strong>. É a lógica que mais tarde fundamentará o Estado de bem-estar social: ceder o suficiente para evitar a revolução.</p>
+    </div>
+
+    <h3 id="internacionais"><span class="h3-tag">Articulação global</span>As Internacionais Socialistas</h3>
+    <p>Para unir os movimentos operários de vários países, surgem as <strong>Internacionais</strong> — organizações que coordenavam a luta proletária além das fronteiras:</p>
+    <div class="cards">
+      <div class="card accent-red">
+        <div class="c-head">1ª Internacional</div>
+        <div class="c-sub">AIT · 1864</div>
+        <p>Associação Internacional dos Trabalhadores. Reuniu marxistas e anarquistas — e <strong>rachou</strong> justamente no conflito Marx × Bakunin sobre o papel do Estado.</p>
+      </div>
+      <div class="card accent-red">
+        <div class="c-head">2ª Internacional</div>
+        <div class="c-sub">1891</div>
+        <p>De predomínio marxista/socialdemocrata. Dela vem o <strong>1º de Maio</strong> como Dia do Trabalhador. Entrou em crise com a 1ª Guerra Mundial.</p>
+      </div>
+      <div class="card accent-red">
+        <div class="c-head">3ª Internacional</div>
+        <div class="c-sub">Komintern · 1919</div>
+        <p>Fundada por Lênin <strong>após a Revolução Russa</strong>. De orientação comunista-revolucionária, buscava difundir a revolução pelo mundo.</p>
+      </div>
+    </div>
+
+    <div class="videos">
+      <h4>🎬 Videoaula completa — Ideologias do Século XIX</h4>
+      <a class="vid-btn" href="https://www.youtube.com/watch?v=Xc4gXbx-eko" target="_blank" rel="noopener">
+        <div class="play">▶</div>
+        <div class="vmeta">
+          <div class="vt">Ideologias do século XIX — Socialismo, Nacionalismo, Liberalismo e Anarquismo</div>
+          <div class="vc">Aula-resumo · cobre todas as correntes deste módulo</div>
+        </div>
+        <div class="go">ASSISTIR →</div>
+      </a>
+    </div>
+
+    <!-- Exercício Unicamp -->
+    <h3 id="ex-unicamp"><span class="h3-tag">Hora de aplicar</span>Exercício de Fixação · Unicamp</h3>
+    <div class="exercise">
+      <div class="ex-tag">Unicamp · Dissertativa</div>
+      <div class="ex-stem">
+        <div class="ex-quote">"Tens que combater três inimigos: a sacristia, o capital e o quartel. O primeiro é a noite, o segundo é a fome, o terceiro é a morte."<br><span style="font-style:normal;font-size:.82rem;color:var(--ink-faint)">(Jornal <em>A Questão Social</em>, publicado em Santos em 1896.)</span></div>
+        <p>Explique esta afirmação dos operários socialistas brasileiros do final do século XIX.</p>
+      </div>
+      <details class="gabarito">
+        <summary>Ver resolução comentada</summary>
+        <div class="ans">
+          <p>A frase expressa a visão do <strong>movimento operário de inspiração anarquista/socialista</strong> (forte entre os imigrantes em Santos e São Paulo), que identificava <strong>três pilares de opressão</strong> a serem derrubados:</p>
+          <ul>
+            <li><strong>"A sacristia" = a noite</strong> → a <strong>Igreja</strong>, acusada de manter o trabalhador na <strong>ignorância e na alienação</strong> (a religião como conformismo, "a noite" da mente). É o anticlericalismo típico dos anarquistas.</li>
+            <li><strong>"O capital" = a fome</strong> → o <strong>capitalismo / os patrões</strong>, responsáveis pela <strong>exploração</strong>, pelos baixos salários e pela miséria material do operário (a mais-valia em ação).</li>
+            <li><strong>"O quartel" = a morte</strong> → o <strong>Estado e seu aparato militar/repressivo</strong>, que defendia a ordem burguesa esmagando greves e movimentos com violência.</li>
+          </ul>
+          <p>A frase sintetiza a <strong>tríplice crítica anarquista</strong>: contra a religião, contra o capital e contra o Estado — exatamente a posição que distingue o anarquismo do marxismo (que não rejeitava o Estado de imediato).</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MÓDULO 2 -->
+  <!-- ========================================================= -->
+  <section class="module" id="m2">
+    <div class="module-head">
+      <div class="module-num">02</div>
+      <h2>A França no Século XIX (Pós-Napoleão)</h2>
+    </div>
+    <p class="module-intro">A França é o <strong>laboratório político</strong> da Europa no século XIX — "a esquina do mundo". Cada vez que Paris se agita, o continente sente. Aqui você acompanha o vaivém entre monarquia e revolução: a restauração dos Bourbon, a Revolução de 1830, a Primavera dos Povos de 1848 e o caminho até o Segundo Império de Napoleão III. <em>Cap. 26, item 4 — pág. 590.</em></p>
+
+    <h3 id="restauracao"><span class="h3-tag">1815–1830</span>A Restauração Bourbon</h3>
+    <p>Derrotado Napoleão, o <strong>Congresso de Viena (1815)</strong> tenta restaurar a velha ordem (a Europa pré-1789). Na França, isso significa o <strong>retorno da Monarquia Bourbon</strong>. Mas os ideais da Revolução não se apagam — e essa tensão move tudo o que vem a seguir.</p>
+
+    <div class="cards">
+      <div class="card accent-gold">
+        <div class="c-head">Luís XVIII</div>
+        <div class="c-sub">1815 – 1824</div>
+        <p>Adota uma postura de <strong>conciliação</strong> entre Monarquia e Liberalismo. Buscava evitar revoltas internas concedendo uma Carta constitucional — um rei moderado, consciente de que não dava para voltar totalmente ao absolutismo.</p>
+      </div>
+      <div class="card accent-red">
+        <div class="c-head">Carlos X</div>
+        <div class="c-sub">1824 – 1830</div>
+        <p>Faz o oposto: tenta <strong>reimpor o Absolutismo</strong>. Resgata privilégios da nobreza, <strong>censura a imprensa</strong> e desafia os liberais. Provoca, assim, uma nova <strong>reação revolucionária liberal/burguesa</strong> que derruba seu governo.</p>
+      </div>
+    </div>
+
+    <div class="box pegadinha">
+      <div class="box-label"><span class="ic">⚠</span> Não confunda os dois Luíses... nem os três regimes</div>
+      <p><strong>Luís XVIII = conciliador</strong> (liberal moderado). <strong>Carlos X = reacionário</strong> (quer o absolutismo de volta). É o autoritarismo de Carlos X que estoura em <strong>1830</strong>. Memorize essa diferença de perfil — é cobrada diretamente.</p>
+    </div>
+
+    <h3 id="rev1830"><span class="h3-tag">Julho de 1830</span>A Revolução de 1830 e o "Rei Burguês"</h3>
+    <p>A reação contra Carlos X resulta na <strong>Revolução de 1830</strong> — imortalizada na tela <em>“A Liberdade guiando o povo”</em>, de <strong>Eugène Delacroix</strong> (1830), a imagem-símbolo deste módulo. O quadro mostra a Liberdade (alegoria feminina) erguendo a bandeira tricolor e conduzindo burgueses, operários e crianças sobre as barricadas.</p>
+
+    <div class="box fonte">
+      <div class="box-label"><span class="ic">❝</span> Leitura da fonte · Delacroix, 1830</div>
+      <p class="quote">"A Liberdade guiando o povo" não retrata 1789, mas a <strong>Revolução de 1830</strong>. A figura da Liberdade — entre o povo armado e os mortos — sintetiza o ideal de que a nação se levanta contra a tirania de Carlos X.</p>
+      <p class="cred">Eugène Delacroix, 1830 — óleo sobre tela. (A mesma obra abre os slides desta aula.)</p>
+    </div>
+
+    <p>Resultado político da revolução de 1830:</p>
+    <div class="scheme">
+      <div class="s-title">Esquema · O desfecho de 1830</div>
+Carlos X (absolutista) <span class="arrow">→</span> DERRUBADO<br>
+&nbsp;&nbsp;<span class="arrow">↓</span><br>
+<span class="red">FIM da Dinastia Bourbon</span> &nbsp;<span class="arrow">→</span>&nbsp; <span class="hi">Ascensão da Dinastia Orleans</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span><br>
+<span class="hi">LUÍS FILIPE I — "o Rei Burguês"</span> <span class="dim">(1830–1848)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> medidas liberais pró-burguesia<br>
+Fortalece o Legislativo &nbsp;|&nbsp; <span class="red">voto CENSITÁRIO</span> <span class="dim">(só vota quem tem renda)</span>
+    </div>
+
+    <p><strong>Luís Filipe, o "Rei Burguês" (1830–1848)</strong>, instaura um governo de <strong>medidas liberais favoráveis à burguesia</strong>. Fortalece o Poder Legislativo, mas o sufrágio é <strong>censitário</strong> — ou seja, só vota (e é votado) quem tem renda suficiente. Na prática, é a alta burguesia financeira quem manda. Esse caráter excludente vai gerar a insatisfação que explode em 1848.</p>
+
+    <h3 id="rev1848"><span class="h3-tag">1848 · "A Esquina do Mundo"</span>A Primavera dos Povos</h3>
+    <p>Em <strong>1848</strong>, uma onda revolucionária <strong>avassaladora</strong> atinge vários países da Europa ao mesmo tempo — a <strong>Primavera dos Povos</strong>. Os slides a definem com duas belas imagens: a França como <em>"a Esquina do Mundo"</em> e 1848 como <em>"a Brecha no sistema de Metternich"</em> — a rachadura na ordem conservadora montada em Viena. O governo de Luís Filipe, após 18 anos, é uma das primeiras vítimas.</p>
+
+    <h4>Por que tantos países se revoltaram ao mesmo tempo?</h4>
+    <p>O ponto mais importante — e mais cobrado — é entender a <strong>sintonia</strong> dos movimentos. Não foi coincidência; havia causas comuns. Os slides chamam isso de <strong>"A Crise dos anos 40 do século XIX" (1846–1848)</strong>:</p>
+
+    <div class="cards">
+      <div class="card accent-green">
+        <div class="c-head">Crise agrária</div>
+        <div class="c-sub">A praga das batatas</div>
+        <p>Uma sequência de <strong>colheitas comprometidas</strong> e a <strong>praga das batatas</strong> devastam a produção de alimentos. Na <strong>Irlanda</strong>, a fome mata <strong>mais de 1 milhão</strong> de pessoas e força milhões a emigrar para os EUA.</p>
+      </div>
+      <div class="card accent-green">
+        <div class="c-head">Crise econômica</div>
+        <div class="c-sub">Inflação e desemprego</div>
+        <p>A escassez gera <strong>inflação</strong>, retração da produção e <strong>desemprego urbano</strong>, com falências em manufaturas industriais. A fome e a miséria chegam às cidades.</p>
+      </div>
+      <div class="card accent-green">
+        <div class="c-head">Crise social → política</div>
+        <div class="c-sub">Ideologias em ebulição</div>
+        <p>As reações sociais viram <strong>movimentos revolucionários</strong>, animados pelas novas ideologias (socialistas, democráticas, liberais) — e, em alguns casos, <strong>nacionalistas</strong> (Itália, Alemanha).</p>
+      </div>
+    </div>
+
+    <div class="box prova">
+      <div class="box-label"><span class="ic">★</span> O que mais cai em prova</div>
+      <p>A pergunta clássica do vestibular é: <strong>"por que 1848 foi simultâneo em vários países?"</strong> A resposta de ouro combina (1) a <strong>crise econômica e agrária comum</strong> (praga das batatas, fome, desemprego) com (2) a <strong>difusão das novas ideologias</strong> que deram linguagem e projeto às revoltas. Causa material + causa ideológica, sempre juntas.</p>
+    </div>
+
+    <h4>A Revolução de 1848 em Paris</h4>
+    <p>Na França, o governo liberal-burguês de Luís Filipe (produto de 1830) é <strong>derrubado</strong>. Surge um <strong>governo provisório revolucionário</strong>, uma <strong>coalizão ampla</strong> de socialistas, democratas e liberais. Esse governo toma medidas notavelmente avançadas:</p>
+    <ul>
+      <li><strong>Sufrágio universal masculino</strong> (rompendo com o voto censitário);</li>
+      <li>Criação das <strong>Oficinas Nacionais</strong> (garantia de emprego — a ideia de Louis Blanc, lembra dele?);</li>
+      <li>Permissão para a organização de <strong>sindicatos</strong>;</li>
+      <li><strong>Redução da jornada</strong> de trabalho e <strong>direito à greve</strong>;</li>
+      <li>Eleição de uma <strong>Assembleia Constituinte</strong> e de um <strong>Presidente da República</strong>.</li>
+    </ul>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> A novidade de 1848 frente a 1789</div>
+      <p>Repare: as conquistas de 1848 não são só <strong>políticas</strong> (mudar a forma de governo, como em 1789) — são <strong>sociais</strong> (mudar a ordem da sociedade). Direito ao trabalho, sindicatos, jornada, greve: são <strong>demandas do proletariado</strong>, classe que mal existia em 1789. É essa diferença que Tocqueville chamará de "combate de classe" (veja os exercícios).</p>
+    </div>
+
+    <h3 id="junho"><span class="h3-tag">Junho de 1848 · "França em Chamas"</span>A Guinada e a Repressão</h3>
+    <p>Aqui a revolução muda de rumo — e os vestibulares amam essa virada. Convocada por <strong>sufrágio universal masculino</strong>, a maioria do eleitorado era de <strong>camponeses</strong>: numerosos, sem lideranças próprias, despolitizados (na leitura crítica de <strong>Marx</strong>) e mais acessíveis a candidatos com recursos. Resultado: a <strong>Assembleia Constituinte</strong> é dominada por <strong>liberais conservadores</strong>, não pelos operários de Paris.</p>
+
+    <div class="scheme">
+      <div class="s-title">Esquema · A virada conservadora de 1848</div>
+Coalizão revolucionária ampla <span class="dim">(fev/1848)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> eleições por sufrágio universal masculino<br>
+Voto camponês (maioria, despolitizado) <span class="arrow">→</span> elege <span class="hi">liberais conservadores</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> domínio da Assembleia Constituinte<br>
+<span class="red">"GUINADA" CONSERVADORA</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> fechamento das <span class="red">Oficinas Nacionais</span><br>
+Revolta operária em Paris <span class="dim">(barricadas — Jornadas de Junho)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> repressão do <span class="hi">General Cavaignac</span><br>
+<span class="red">≈ 3.000 fuzilamentos · ≈ 15.000 deportações</span>
+    </div>
+
+    <p>Com o domínio conservador, as <strong>Oficinas Nacionais são fechadas</strong> e as conquistas operárias, ameaçadas. Os operários de Paris reagem (barricadas, tentativas de tomar prédios públicos) — são as <strong>Jornadas de Junho</strong>. A repressão, comandada pelo <strong>General Cavaignac</strong>, é implacável: cerca de <strong>três mil fuzilamentos</strong> e <strong>quinze mil deportações</strong>.</p>
+
+    <h3 id="imperio"><span class="h3-tag">1848 → 1852</span>Da 2ª República ao 2º Império</h3>
+    <p>É nesse clima repressivo que ocorre a eleição presidencial (fins de 1848). Vence <strong>Luís Bonaparte</strong> — sobrinho de Napoleão Bonaparte — candidato do <strong>Partido da Ordem</strong>, apoiado pela <strong>alta burguesia</strong> e pelo <strong>voto camponês</strong> (atraído pelo prestígio do sobrenome).</p>
+
+    <p>Usando a retórica de <strong>resgate da grandeza imperial</strong>, ele imita os passos do tio:</p>
+    <div class="timeline">
+      <div class="tl-item"><span class="yr">1848</span><span class="ev">Eleito <strong>Presidente</strong> da 2ª República.</span></div>
+      <div class="tl-item"><span class="yr">1851</span><span class="ev">Dá um <strong>golpe</strong>: fecha o Parlamento e legitima o ato por <strong>plebiscito</strong>.</span></div>
+      <div class="tl-item"><span class="yr">1852</span><span class="ev">Via novo plebiscito, <strong>reinstaura o Império</strong> e se torna <strong>Napoleão III</strong> (2º Império).</span></div>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> O "18 Brumário de Luís Bonaparte"</div>
+      <p>Esses eventos ficaram conhecidos como o <strong>"18 Brumário de Luís Bonaparte"</strong> — título da célebre obra de <strong>Marx</strong>. A referência é ao golpe de <strong>18 de Brumário</strong> com que Napoleão I tomou o poder. Daí vem a famosa frase de Marx: a história se repete, "a primeira vez como tragédia, a segunda como farsa". O tio teria sido a tragédia; o sobrinho, a farsa.</p>
+    </div>
+
+    <h4>O governo de Napoleão III</h4>
+    <ul>
+      <li><strong>Política interna:</strong> favorece o <strong>desenvolvimento capitalista industrial</strong>, atendendo aos interesses da alta burguesia.</li>
+      <li><strong>Política externa:</strong> <strong>imperialista</strong> e de <strong>apoio ambíguo</strong> ao nacionalismo. Apoia o Piemonte na Itália, mas também (sob pressão católica) <strong>protege o Papa</strong>; e opõe-se ao expansionismo prussiano, condutor da unificação alemã.</li>
+      <li><strong>Queda:</strong> <strong>derrotado na Guerra Franco-Prussiana (1870/71)</strong> ao tentar impedir a formação do Império Alemão, é <strong>deposto</strong>. A França é invadida e humilhada — e em Paris os operários assumem o poder na <strong>Comuna de Paris (1871)</strong>.</li>
+    </ul>
+
+    <div class="box pegadinha">
+      <div class="box-label"><span class="ic">⚠</span> Conexão entre os módulos</div>
+      <p>Note como o Módulo 2 já abre a porta do Módulo 3: a <strong>queda de Napoleão III</strong> na Guerra Franco-Prussiana é, ao mesmo tempo, o <strong>fim do 2º Império francês</strong> e o <strong>nascimento do Império Alemão</strong>. Dois eventos, uma só guerra. Guarde isso — é a articulação central de toda a unidade.</p>
+    </div>
+
+    <div class="videos">
+      <h4>🎬 Videoaula completa — Primavera dos Povos / 1848</h4>
+      <a class="vid-btn" href="https://www.youtube.com/watch?v=l4G81R5s1Y0" target="_blank" rel="noopener">
+        <div class="play">▶</div>
+        <div class="vmeta">
+          <div class="vt">Primavera dos Povos — Revoluções Liberais do Século XIX | 1848</div>
+          <div class="vc">Canal Historizando · contextualiza 1830, 1848 e a crise dos anos 40</div>
+        </div>
+        <div class="go">ASSISTIR →</div>
+      </a>
+    </div>
+
+    <!-- Exercícios França -->
+    <h3 id="ex-franca"><span class="h3-tag">Hora de aplicar</span>Exercícios de Fixação · Primavera dos Povos</h3>
+
+    <div class="exercise">
+      <div class="ex-tag">PUC-RJ · Dissertativa</div>
+      <div class="ex-stem">
+        <p>No texto <em>Lembranças de 1848</em>, Alexis de Tocqueville observava sobre as insurreições parisienses de junho de 1848:</p>
+        <div class="ex-quote">"[...] o que a distinguia ainda, entre todos os acontecimentos do gênero [...] foi que ela não teve por objetivo mudar a forma de governo, mas alterar a ordem da sociedade. Não foi [...] uma luta política [...], mas um combate de classe."</div>
+        <p><strong>a)</strong> Identifique as forças que protagonizaram o "combate de classe" a que se refere Tocqueville.</p>
+        <p><strong>b)</strong> Explique duas demandas políticas e sociais que distinguiam a Revolução de 1848 da Revolução de 1789.</p>
+      </div>
+      <details class="gabarito">
+        <summary>Ver resolução comentada</summary>
+        <div class="ans">
+          <p><strong>a) As forças do "combate de classe":</strong> de um lado, a <strong>burguesia</strong> (liberal-conservadora, que dominou a Assembleia Constituinte e fechou as Oficinas Nacionais); de outro, o <strong>proletariado / operariado parisiense</strong>, que se levantou nas Jornadas de Junho exigindo a manutenção dos direitos sociais. Não foi burguesia contra rei (luta política), e sim <strong>burguesia contra operários</strong> (luta de classe).</p>
+          <p><strong>b) Duas demandas que distinguem 1848 de 1789:</strong></p>
+          <ul>
+            <li><strong>Direito ao trabalho / Oficinas Nacionais</strong> — uma demanda <strong>social e econômica</strong> do proletariado, inexistente em 1789 (que era essencialmente política e burguesa).</li>
+            <li><strong>Sufrágio universal masculino</strong> — rompe com a lógica censitária; 1789 ampliou direitos da burguesia, mas 1848 estende a participação política às classes populares.</li>
+          </ul>
+          <p>(Também valeria citar: <strong>direito à greve</strong>, <strong>direito de sindicalização</strong> e <strong>redução da jornada</strong>.) Em síntese: <strong>1789 quis mudar a FORMA de governo; 1848 quis alterar a ORDEM social</strong> — daí o "combate de classe".</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-tag">FGV · Múltipla escolha</div>
+      <div class="ex-stem">
+        <div class="ex-quote">"(...) os homens que naquele momento estavam encarregados de pôr termo à Revolução de 1848 eram precisamente os mesmos que fizeram a de 30. (...) ela não teve por objetivo mudar a forma, mas alterar a ordem da sociedade. Não foi [...] uma luta política (...), mas um embate de classe (...). Havia se assegurado às pessoas pobres que o bem dos ricos era de alguma maneira o produto de um roubo (...)."<br><span style="font-style:normal;font-size:.8rem;color:var(--ink-faint)">(Alexis de Tocqueville, <em>Lembranças de 1848</em>.)</span></div>
+        <p>A partir do texto, é correto afirmar que:</p>
+        <ol class="alts">
+          <li>a revolução limitou-se, em 1848, a apelos políticos, atraindo as classes populares contra o absolutismo de Carlos X, usando ideias liberais.</li>
+          <li>a revolução de 1848, liderada pelos homens de 1830, tinha como maiores objetivos a queda de Luís Bonaparte e a vitória do socialismo.</li>
+          <li>a revolução de 1848, influenciada pelo socialismo utópico, significou a luta entre a classe burguesa, líder da revolução de 1830, e as classes populares que, cada vez mais organizadas nos banquetes e nas barricadas, forçaram a queda do rei Luís Felipe.</li>
+          <li>os líderes de 1848, os mesmos de 1830, sob forte propaganda liberal, obtiveram apoio das classes populares, no Parlamento, contra Luís Felipe.</li>
+          <li>Luís Felipe foi derrubado por uma luta política no Parlamento que uniu liberais e socialistas, vitoriosa, que formou o governo provisório e elegeu Luís Bonaparte.</li>
+        </ol>
+      </div>
+      <details class="gabarito">
+        <summary>Ver gabarito comentado</summary>
+        <div class="ans">
+          <p class="correct">Resposta correta: C</p>
+          <p>A alternativa C é a única que respeita o texto de Tocqueville: ele afirma que os homens de 1848 eram <strong>os mesmos de 1830</strong> (a burguesia) e que o conflito foi um <strong>"embate de classe"</strong> — burguesia × classes populares — em torno de alterar a <strong>ordem da sociedade</strong>, com a queda de <strong>Luís Felipe</strong> (o "Rei Burguês").</p>
+          <p><strong>Por que as outras estão erradas:</strong></p>
+          <ul>
+            <li><strong>(a)</strong> Erra ao dizer que foi "só política" e contra Carlos X — Tocqueville diz justamente o contrário (foi <strong>de classe</strong>) e o alvo era Luís Felipe, não Carlos X.</li>
+            <li><strong>(b)</strong> Luís Bonaparte <strong>só aparece depois</strong> (eleito no fim de 1848); não podia ser objetivo da revolução que o antecede.</li>
+            <li><strong>(d)</strong> Insiste em "luta política", contrariando o "embate de classe" do texto.</li>
+            <li><strong>(e)</strong> Reduz tudo a uma manobra parlamentar de liberais + socialistas — também nega o caráter de classe descrito por Tocqueville.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MÓDULO 3 -->
+  <!-- ========================================================= -->
+  <section class="module" id="m3">
+    <div class="module-head">
+      <div class="module-num">03</div>
+      <h2>As Unificações Italiana e Alemã &amp; a Comuna de Paris</h2>
+    </div>
+    <p class="module-intro">A Primavera dos Povos também despertou o <strong>nacionalismo</strong>: o desejo de unir, num só Estado, povos divididos em dezenas de pequenos reinos. Itália e Alemanha — fragmentadas desde sempre — caminham para a unificação ao longo do século. E é da última guerra dessa saga, a Franco-Prussiana, que nasce tanto o Império Alemão quanto a Comuna de Paris.</p>
+
+    <h3 id="italia"><span class="h3-tag">1848 – 1870</span>A Unificação Italiana</h3>
+    <p>A Itália estava dividida e parcialmente sob domínio estrangeiro (sobretudo da <strong>Áustria</strong> no norte). O movimento de unificação — o <em>Risorgimento</em> — teve dois polos e dois grandes personagens:</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Líder</th><th>Base / Projeto</th><th>Concepção política</th></tr></thead>
+        <tbody>
+          <tr><td class="vs-col">Cavour</td><td>1º Ministro do Reino de <strong>Piemonte-Sardenha</strong> (Rei Vítor Emanuel II). Conduz a unificação "por cima", pela diplomacia e pela monarquia.</td><td><strong>Monárquica / liberal-moderada</strong> (Norte)</td></tr>
+          <tr><td class="vs-col">Garibaldi</td><td>Líder dos <strong>"Camisas Vermelhas"</strong>. Conduz a luta popular e armada, sobretudo no <strong>Sul</strong>.</td><td><strong>Republicana / popular</strong> (Sul)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Os principais movimentos:</p>
+    <div class="timeline">
+      <div class="tl-item"><span class="yr">1830–1848</span><span class="ev">Vários confrontos militares contra as <strong>tropas austríacas</strong> — todos <strong>derrotados</strong>.</span></div>
+      <div class="tl-item"><span class="yr">Pós-1850</span><span class="ev">Com <strong>apoio militar francês</strong> (Napoleão III), o Piemonte e os Camisas Vermelhas <strong>retomam a luta</strong>. Em troca do apoio, a França recebe <strong>Nice e Sabóia</strong>.</span></div>
+      <div class="tl-item"><span class="yr">1860</span><span class="ev">Vitórias no sul criam uma Itália temporariamente dividida: <strong>Norte monarquista × Sul republicano</strong>. <strong>Plebiscitos</strong> (aceitos por Garibaldi) resolvem o impasse a favor da monarquia de Vítor Emanuel II.</span></div>
+      <div class="tl-item"><span class="yr">1870</span><span class="ev">Napoleão III, que mantinha tropas para <strong>proteger o Papa</strong>, abandona Roma diante da Guerra Franco-Prussiana. As tropas de Piemonte <strong>tomam Roma</strong>, que vira capital — completando a unificação.</span></div>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> A ajuda "involuntária" — entenda o jogo</div>
+      <p>O apoio de Napoleão III ao Piemonte (em troca de Nice e Sabóia) acabou ajudando, <strong>involuntariamente</strong>, o projeto nacionalista <strong>prussiano</strong> — porque tanto Piemonte quanto Prússia tinham na <strong>Áustria</strong> seu inimigo comum. Enfraquecer a Áustria na Itália facilitava o trabalho de Bismarck na Alemanha. As duas unificações estão entrelaçadas.</p>
+    </div>
+
+    <h4>Problemas não resolvidos</h4>
+    <div class="cards">
+      <div class="card accent-plum">
+        <div class="c-head">A Questão Romana</div>
+        <div class="c-sub">Itália × Igreja</div>
+        <p>Ao tomar Roma (1870), o novo Estado italiano entra em <strong>conflito com o Papa e os católicos</strong>. O impasse só será resolvido em <strong>1929</strong>, com o <strong>Tratado de Latrão</strong> (entre <strong>Mussolini e o Papa Pio XI</strong>), que cria o Vaticano.</p>
+      </div>
+      <div class="card accent-plum">
+        <div class="c-head">As Províncias Irredentas</div>
+        <div class="c-sub">"Terras não libertadas"</div>
+        <p><em>Irredentas</em> = "terras não salvas/libertadas". Áreas de população italiana <strong>permaneceram sob domínio austríaco</strong>, gerando o <strong>"Irredentismo"</strong> — problema só resolvido nos tratados <strong>após a 1ª Guerra Mundial</strong>.</p>
+      </div>
+    </div>
+
+    <h3 id="alemanha-base"><span class="h3-tag">De 1806 a 1834</span>As Bases da Unificação Alemã</h3>
+    <p>A "Alemanha" também não existia como Estado. Acompanhe a evolução das estruturas que a antecederam:</p>
+
+    <div class="scheme">
+      <div class="s-title">Esquema · Da fragmentação à unificação alemã</div>
+<span class="hi">Sacro Império Romano-Germânico</span> <span class="dim">(antigo, fragmentado)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> Napoleão I (1806)<br>
+<span class="hi">Confederação do Reno</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> Congresso de Viena (1815)<br>
+<span class="hi">Confederação Germânica</span> (Deutscher Bund)<br>
+&nbsp;&nbsp;<span class="dim">→ região dividida em <span class="red">39 estados soberanos</span>, liderados pela ÁUSTRIA</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> integração econômica (1834)<br>
+<span class="hi">ZOLLVEREIN</span> <span class="dim">— união aduaneira/alfandegária dos estados germânicos</span>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> Zollverein (1834) — a unificação começa pela economia</div>
+      <p>O <strong>Zollverein</strong> foi a <strong>união aduaneira</strong> (alfandegária) entre os estados germânicos. Ao derrubar tarifas internas, criou um <strong>mercado comum</strong> que fortaleceu economicamente a <strong>Prússia</strong>, em pleno processo de industrialização. <strong>Antes da unidade política, veio a unidade econômica</strong> — e foi a pujança econômica prussiana que tornou possível a liderança militar depois. Detalhe importante: a <strong>Áustria ficou de fora</strong> do Zollverein, o que já apontava quem lideraria a futura Alemanha.</p>
+    </div>
+
+    <p>A <strong>Primavera dos Povos (1848)</strong> também chega à região: rebeliões liberais na <strong>Áustria</strong> derrubam <strong>Metternich</strong> (o arquiteto do Congresso de Viena). A crise austríaca estimula os movimentos nacionalistas na Itália e na Alemanha — que, porém, <strong>fracassam</strong> diante da reação militar austríaca. A unificação alemã, portanto, <strong>não virá "de baixo"</strong> (pelos liberais de 1848), e sim "de cima" (pelo Estado prussiano e seu exército).</p>
+
+    <h3 id="bismarck"><span class="h3-tag">"Sangue e ferro"</span>Bismarck e as Guerras de Unificação</h3>
+    <p>O grande arquiteto é <strong>Otto von Bismarck</strong>, 1º Ministro do Reino da Prússia (a partir de 1860/1862). Ele inicia um projeto de <strong>militarização</strong> e sinaliza pretensões imperialistas. Sua filosofia é a <em>Realpolitik</em> — o poder acima dos ideais:</p>
+
+    <div class="box fonte">
+      <div class="box-label"><span class="ic">❝</span> Frases de Bismarck (nos slides)</div>
+      <p class="quote">"A política não se faz com discursos, festas populares e canções; ela faz-se apenas com <strong>sangue e ferro</strong>."</p>
+      <p class="quote">"A diplomacia sem as armas é como a música sem os instrumentos."</p>
+      <p class="cred">Otto von Bismarck — sintetiza a unificação alemã feita pela força militar, não pelo debate liberal.</p>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> A aliança de classe da unificação alemã</div>
+      <p>A unificação alemã foi conduzida por uma <strong>aliança entre os Junkers</strong> (a nobreza prussiana ligada ao exército) <strong>e a burguesia prussiana</strong>. Não foi um processo democrático/popular como o de Garibaldi no sul da Itália: foi <strong>autoritário, militar e aristocrático-burguês</strong>. Essa é uma comparação Itália × Alemanha muito cobrada.</p>
+    </div>
+
+    <p>Bismarck promove o <strong>expansionismo prussiano</strong> por meio de guerras calculadas:</p>
+    <div class="timeline">
+      <div class="tl-item"><span class="yr">1864 · Guerra dos Ducados</span><span class="ev">Contra a <strong>Dinamarca</strong>. Anexação dos ducados de <strong>Schleswig e Holstein</strong> (de população alemã).</span></div>
+      <div class="tl-item"><span class="yr">1866 · Guerra das Seis/Sete Semanas</span><span class="ev">Contra a <strong>Áustria</strong>. A Prússia vence e assume o controle de todo o norte: nasce a <strong>Confederação Germânica do Norte</strong>, embrião da Alemanha unificada (sem a Áustria).</span></div>
+    </div>
+
+    <div class="box pegadinha">
+      <div class="box-label"><span class="ic">⚠</span> Cuidado com os nomes das guerras</div>
+      <p>A guerra contra a Áustria (1866) aparece como <strong>"Guerra das Seis Semanas"</strong> (nos slides) e também como <strong>"Guerra das Sete Semanas"</strong> ou <strong>Guerra Austro-Prussiana</strong> em outras fontes — são <strong>o mesmo conflito</strong>. Não se confunda. O essencial é: 1864 = Dinamarca; 1866 = Áustria; 1870 = França.</p>
+    </div>
+
+    <h3 id="franco-prussiana"><span class="h3-tag">1870–1871</span>A Guerra Franco-Prussiana</h3>
+    <p>O último obstáculo era a <strong>França de Napoleão III</strong>, incomodada com o expansionismo prussiano. O estopim foi diplomático e genial:</p>
+
+    <div class="scheme">
+      <div class="s-title">Esquema · A armadilha de Bismarck</div>
+Vaga o trono da <span class="hi">ESPANHA</span> <span class="dim">→ candidato é primo do rei da Prússia</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> Napoleão III <span class="red">VETA</span> <span class="dim">(medo de ficar cercado por inimigos)</span><br>
+Encontro Rei Guilherme I × embaixador francês (Bad Ems)<br>
+&nbsp;&nbsp;<span class="arrow">↓</span> Bismarck <span class="red">altera o texto</span> do<br>
+<span class="hi">TELEGRAMA DE EMS</span> <span class="dim">(13/jul/1870)</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> França se julga insultada<br>
+<span class="red">Napoleão III DECLARA GUERRA</span><br>
+&nbsp;&nbsp;<span class="arrow">↓</span> "inimigo externo" → <span class="hi">UNIÃO PATRIÓTICA</span><br>
+Estados germânicos do SUL se unem sob Bismarck <span class="dim">→ completa a unificação</span>
+    </div>
+
+    <p>O <strong>Telegrama de Ems</strong> é a peça-chave: Bismarck <strong>editou</strong> o relato do encontro entre o rei prussiano e o embaixador francês para que soasse ofensivo aos dois lados. Provocada, a França <strong>declara guerra</strong> — exatamente o que Bismarck queria. A ameaça externa <strong>mobiliza os estados alemães do sul</strong> em torno da Prússia: o "inimigo comum" produz a <strong>união patriótica</strong> que faltava.</p>
+
+    <div class="box fonte">
+      <div class="box-label"><span class="ic">❝</span> Bismarck, o estrategista</div>
+      <p class="quote">"Os tolos dizem que aprendem com os seus próprios erros; eu prefiro aprender com os erros dos outros."</p>
+      <p class="cred">Otto von Bismarck</p>
+    </div>
+
+    <p>O desfecho (1871) foi devastador para a França e triunfal para a Alemanha:</p>
+    <ul>
+      <li>Derrota francesa na <strong>Batalha de Sedan</strong>; <strong>fim do Império de Napoleão III</strong>.</li>
+      <li><strong>Proclamação de Guilherme I como Kaiser (Imperador) Alemão</strong> — e a humilhação suprema: a cerimônia ocorre no <strong>Palácio de Versalhes</strong>, em território francês. Nasce o <strong>II Reich</strong>.</li>
+      <li>Imposições à França: pesada <strong>indenização em dinheiro</strong> e <strong>anexação da Alsácia e da Lorena</strong> (regiões ricas em ferro e carvão).</li>
+    </ul>
+
+    <h3 id="comuna"><span class="h3-tag">Março–Maio de 1871</span>A Comuna de Paris</h3>
+    <p>A França sai da guerra <strong>ocupada militarmente</strong> e com um novo governo republicano submetido às diretrizes da Prússia. Em meio à humilhação, os <strong>operários socialistas e outras correntes de esquerda tomam o governo da cidade de Paris</strong>: é a <strong>Comuna de Paris</strong>, considerada o <strong>primeiro governo socialista/operário da história</strong>. Paris ficou sob domínio operário por <strong>71 dias</strong>.</p>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> As medidas da Comuna</div>
+      <p>Em pouco mais de dois meses, a Comuna implementou um programa social notavelmente avançado para a época:</p>
+      <ul style="margin-top:8px">
+        <li><strong>Igualdade civil</strong> entre homens e mulheres;</li>
+        <li><strong>Separação</strong> entre Igreja e Estado;</li>
+        <li><strong>Jornada de 10 horas</strong> e <strong>aumento de salários</strong>;</li>
+        <li><strong>Educação gratuita, laica e compulsória</strong> — escolas mistas e noturnas;</li>
+        <li>Pensão para <strong>órfãos e viúvas</strong>; abolição do <strong>trabalho noturno em padarias</strong>;</li>
+        <li><strong>Imposto progressivo</strong> (taxando principalmente os mais ricos) aplicado em serviços públicos.</li>
+      </ul>
+    </div>
+
+    <div class="box conceito">
+      <div class="box-label"><span class="ic">◆</span> Lideranças femininas — destaque dos slides</div>
+      <p>A Comuna teve forte protagonismo feminino. Os slides destacam quatro nomes:</p>
+      <ul style="margin-top:8px">
+        <li><strong>Louise Michel</strong> — a mais famosa <em>communarde</em>. Professora, anarquista e combatente; recusou-se a fugir, foi deportada para a Nova Caledônia e virou símbolo da resistência.</li>
+        <li><strong>Élisabeth Dmitrieff</strong> — fundadora da <strong>União das Mulheres</strong>, articuladora política brilhante aos 20 anos.</li>
+        <li><strong>Nathalie Lemel</strong> — tipógrafa e sindicalista, cofundadora da União das Mulheres; defensora da igualdade salarial e da autogestão.</li>
+        <li><strong>André Léo</strong> — jornalista e feminista, autora de textos pelos direitos civis das mulheres.</li>
+      </ul>
+    </div>
+
+    <div class="box pegadinha">
+      <div class="box-label"><span class="ic">⚠</span> A repressão — "A Semana Sangrenta"</div>
+      <p>O fim foi trágico. A <strong>burguesia francesa, associada às tropas prussianas</strong>, retomou o controle da cidade. Não se conhecem com exatidão os números, mas estima-se cerca de <strong>20 mil execuções</strong>, mais de <strong>43 mil prisioneiros</strong> e <strong>10 mil sentenciados</strong>. Detalhe simbólico cobrado em prova: a burguesia francesa preferiu <strong>aliar-se ao inimigo externo (prussianos)</strong> a aceitar um governo operário — a luta de classes falando mais alto que o nacionalismo.</p>
+    </div>
+
+    <h3 id="tensoes"><span class="h3-tag">Consequências</span>O Surgimento da Alemanha e as Novas Tensões</h3>
+    <p>O nascimento da Alemanha (1871) reorganiza todo o tabuleiro europeu e planta as sementes de futuros conflitos:</p>
+    <ul>
+      <li><strong>Revanchismo francês:</strong> a perda da Alsácia-Lorena e a humilhação de Versalhes geram um sentimento de revanche que será um dos motores da <strong>1ª Guerra Mundial</strong>.</li>
+      <li><strong>Nova potência:</strong> a Alemanha unificada e industrializada altera o equilíbrio de forças, acirrando as <strong>rivalidades imperialistas</strong> do fim do século.</li>
+    </ul>
+
+    <div class="box prova">
+      <div class="box-label"><span class="ic">★</span> Comparação-síntese que mais cai: Itália × Alemanha</div>
+      <div class="tbl-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th></th><th>Itália</th><th>Alemanha</th></tr></thead>
+          <tbody>
+            <tr><td class="vs-col">Estado-líder</td><td>Piemonte-Sardenha</td><td>Prússia</td></tr>
+            <tr><td class="vs-col">Figuras-chave</td><td>Cavour (monarquista) + Garibaldi (popular)</td><td>Bismarck + Guilherme I</td></tr>
+            <tr><td class="vs-col">Inimigo comum</td><td colspan="2" style="text-align:center"><strong>A Áustria</strong> (e os interesses do Papa, no caso italiano)</td></tr>
+            <tr><td class="vs-col">Caráter</td><td>Mistura de "por cima" e popular/republicano</td><td>"Por cima", militar e autoritário (Junkers + burguesia)</td></tr>
+            <tr><td class="vs-col">Conclusão</td><td>1870 (tomada de Roma)</td><td>1871 (Versalhes, II Reich)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="videos">
+      <h4>🎬 Videoaulas completas — Unificações e Comuna</h4>
+      <a class="vid-btn" href="https://www.youtube.com/watch?v=9f2RE6gJVt0" target="_blank" rel="noopener">
+        <div class="play">▶</div>
+        <div class="vmeta">
+          <div class="vt">Bonaparte, Bismarck e a Unificação Alemã</div>
+          <div class="vc">Cobre o processo prussiano, Bismarck e a Guerra Franco-Prussiana</div>
+        </div>
+        <div class="go">ASSISTIR →</div>
+      </a>
+      <a class="vid-btn" href="https://www.youtube.com/watch?v=1xBdofrJjqY" target="_blank" rel="noopener">
+        <div class="play">▶</div>
+        <div class="vmeta">
+          <div class="vt">Comuna de Paris (1871)</div>
+          <div class="vc">Canal Brasil Escola · contexto, causas e consequências</div>
+        </div>
+        <div class="go">ASSISTIR →</div>
+      </a>
+    </div>
+
+    <!-- Exercício unificações -->
+    <h3 id="ex-unif"><span class="h3-tag">Hora de aplicar</span>Exercício de Fixação · Os Nacionalismos</h3>
+    <div class="exercise">
+      <div class="ex-tag">Dissertativa · Análise de imagens</div>
+      <div class="ex-stem">
+        <p><strong>Fig. 1</strong> — <em>Fraternidade (Fraternité)</em>, litogravura de F. Sorrieu, 1848, França: representa o sonho de construir repúblicas democráticas por toda a Europa, com os povos marchando fraternalmente, cada um com sua bandeira (nacionalismo da primeira metade do séc. XIX).</p>
+        <p><strong>Fig. 2</strong> — <em>O Guloso (L'Ingordo)</em>, charge de 1915, Itália: retrata o Kaiser Guilherme II e o nacionalismo exacerbado que alimentou as potências europeias entre 1890 e 1914, contribuindo para a eclosão da Primeira Guerra.</p>
+        <p><strong>a)</strong> INDIQUE duas diferenças entre o nacionalismo da "Primavera dos Povos" e o que conduziu à Primeira Guerra.</p>
+        <p><strong>b)</strong> CITE duas rivalidades nacionalistas ocorridas em solo europeu que exemplifiquem o nacionalismo exacerbado da segunda imagem.</p>
+      </div>
+      <details class="gabarito">
+        <summary>Ver resolução comentada</summary>
+        <div class="ans">
+          <p><strong>a) Duas diferenças:</strong></p>
+          <ul>
+            <li><strong>Natureza:</strong> o nacionalismo de 1848 era <strong>fraternal, liberal e solidário</strong> — os povos se uniam em cooperação, buscando liberdade e a construção de repúblicas democráticas. Já o de 1890–1914 era <strong>agressivo, chauvinista e competitivo</strong>, marcado pela rivalidade e pela xenofobia entre as nações.</li>
+            <li><strong>Objetivo:</strong> em 1848, o nacionalismo visava <strong>libertação e unificação</strong> de povos oprimidos ou fragmentados (Itália, Alemanha, Hungria). Em 1890–1914, servia à <strong>expansão imperialista e à dominação</strong>, justificando a disputa por colônias e a corrida armamentista.</li>
+          </ul>
+          <p><strong>b) Duas rivalidades nacionalistas (exemplos válidos):</strong></p>
+          <ul>
+            <li><strong>Revanchismo franco-alemão</strong> — a França desejava retomar a <strong>Alsácia-Lorena</strong>, perdida para a Alemanha em 1871.</li>
+            <li><strong>Rivalidade anglo-alemã</strong> — disputa <strong>naval, econômica e colonial</strong> entre Reino Unido e Alemanha (corrida armamentista).</li>
+            <li><em>(Também valeria:</em> a tensão nos <strong>Bálcãs</strong> entre o <strong>pan-eslavismo</strong> (Rússia/Sérvia) e o <strong>pan-germanismo</strong> (Áustria-Hungria/Alemanha).<em>)</em></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- REVISÃO -->
+  <!-- ========================================================= -->
+  <section id="revisao">
+    <div class="revision">
+      <h3><span class="h3-tag">Fixação dos conceitos-chave</span>Revisão Final da Unidade</h3>
+      <ul>
+        <li><strong>Liberalismo econômico</strong> (Adam Smith): não-intervenção do Estado, livre mercado — a doutrina da burguesia. Locke é a raiz política (propriedade como direito natural).</li>
+        <li><strong>Malthus, Ricardo, Nassau Senior:</strong> economistas liberais que "naturalizavam" a miséria — população em P.G. × alimentos em P.A.; lei férrea dos salários; defesa da jornada longa.</li>
+        <li><strong>Socialismo utópico</strong> (Saint-Simon, Fourier, Louis Blanc): sociedades ideais e reformas pacíficas — nome dado por Marx, com tom crítico.</li>
+        <li><strong>Socialismo científico / Marxismo</strong> (Marx e Engels): materialismo histórico-dialético, mais-valia, ideologia/alienação, luta de classes. Sequência: Revolução → Ditadura do Proletariado → <strong>Socialismo → Comunismo</strong>.</li>
+        <li><strong>Anarquismo</strong> (Proudhon, Bakunin): contra o capital <strong>E</strong> contra o Estado — a grande diferença frente ao marxismo.</li>
+        <li><strong>Lutas trabalhistas:</strong> Ludismo (quebra de máquinas) → Cartismo (1838, demandas políticas) → Sindicalismo. Internacionais: 1ª (1864), 2ª (1891), 3ª (1919).</li>
+        <li><strong>França — restauração:</strong> Luís XVIII (conciliador) → Carlos X (reacionário) → <strong>Revolução de 1830</strong> (Delacroix) → Luís Filipe, "Rei Burguês" (voto censitário).</li>
+        <li><strong>1848 — Primavera dos Povos:</strong> crise dos anos 40 (praga das batatas, fome, desemprego) + ideologias. Governo provisório → sufrágio universal masculino, Oficinas Nacionais.</li>
+        <li><strong>Jornadas de Junho:</strong> guinada conservadora → fim das Oficinas Nacionais → revolta operária → repressão de Cavaignac. "Combate de classe" (Tocqueville).</li>
+        <li><strong>2ª República → 2º Império:</strong> Luís Bonaparte eleito (1848), golpe (1851), vira <strong>Napoleão III</strong> (1852). O "18 Brumário" (Marx).</li>
+        <li><strong>Unificação Italiana</strong> (1870): Cavour (Piemonte, monárquico) + Garibaldi (Camisas Vermelhas, popular). Questão Romana (Latrão, 1929) e Irredentismo.</li>
+        <li><strong>Unificação Alemã</strong> (1871): Zollverein (1834) → Bismarck ("sangue e ferro") → guerras (Dinamarca 1864, Áustria 1866, França 1870) → II Reich em Versalhes. Junkers + burguesia.</li>
+        <li><strong>Guerra Franco-Prussiana:</strong> Telegrama de Ems → fim de Napoleão III + nascimento da Alemanha + Alsácia-Lorena → <strong>revanchismo</strong> (rumo à 1ª Guerra).</li>
+        <li><strong>Comuna de Paris</strong> (1871): 71 dias, primeiro governo operário; medidas sociais avançadas; lideranças femininas (Louise Michel); reprimida pela burguesia aliada aos prussianos (~20 mil mortos).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Material de estudo · História · Europa no Século XIX &nbsp;·&nbsp; Gerado a partir de 3 conjuntos de slides &nbsp;·&nbsp; 4 videoaulas verificadas
+  </footer>
+  </main>
+</div>
+
+<button id="totop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+// Progress bar
+const prog=document.getElementById('progress');
+const totop=document.getElementById('totop');
+function onScroll(){
+  const h=document.documentElement;
+  const sc=h.scrollTop, max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(max>0?(sc/max*100):0)+'%';
+  totop.classList.toggle('show',sc>600);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+totop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// Scrollspy
+const links=[...document.querySelectorAll('nav.toc a')];
+const map=new Map();
+links.forEach(a=>{const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(el)map.set(el,a);});
+const targets=[...map.keys()];
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=map.get(e.target);
+      if(a){a.classList.add('active');
+        // keep active item in view within sidebar
+        const nav=document.getElementById('toc');
+        const at=a.offsetTop, nt=nav.scrollTop, nh=nav.clientHeight;
+        if(at<nt||at>nt+nh-40) nav.scrollTo({top:at-nh/2,behavior:'smooth'});
+      }
+    }
+  });
+},{rootMargin:'-20% 0px -72% 0px',threshold:0});
+targets.forEach(t=>obs.observe(t));
+</script>
+</body>
+</html>
